@@ -11,41 +11,40 @@ import Error404 from "./components/pages/Error404";
 import FormularioProducto from "./components/pages/products/FormularioProducto";
 import { useEffect, useState } from "react";
 import ProtectorAdmin from "./components/routes/ProtectorAdmin";
-
-
+import FormularioProductox from "./components/pages/FormularioProducto";
 
 function App() {
-  
   const sesionUsuario =
     JSON.parse(sessionStorage.getItem("usuarioKey")) || false;
-  
-    const productsLocalStorage =
+
+  const productsLocalStorage =
     JSON.parse(sessionStorage.getItem("productsKey")) || [];
-  
-    const [usuarioLogueado, setUsuarioLogueado] = useState(sesionUsuario);
-  
-    const [products, setProducts] = useState([productsLocalStorage]);
-  
-  
+
+  const [usuarioLogueado, setUsuarioLogueado] = useState(sesionUsuario);
+
+  const [products, setProducts] = useState([productsLocalStorage]);
+
   useEffect(() => {
-    sessionStorage.setItem("usuarioKey", JSON.stringify(usuarioLogueado)),
-      [usuarioLogueado];
+    (sessionStorage.setItem("usuarioKey", JSON.stringify(usuarioLogueado)),
+      [usuarioLogueado]);
   });
 
-  useEffect(()=>{
-    localStorage.setItem("productsKey", JSON.stringify(products)),[products]
-  })
-
+  useEffect(() => {
+    (localStorage.setItem("productsKey", JSON.stringify(products)), [products]);
+  });
 
   return (
     <>
-      <BrowserRouter>//Administrador de rutas//
+      <BrowserRouter>
+        //Administrador de rutas//
         <MenuNavBar
           usuarioLogueado={usuarioLogueado}
           setUsuarioLogueado={setUsuarioLogueado}
         ></MenuNavBar>
         <main className="container my-3">
-          <Routes> //Lista de rutas
+          <Routes>
+            {" "}
+            //Lista de rutas
             <Route path="/Inicio" element={<Inicio></Inicio>} />
             <Route
               path="detalleproducto"
@@ -55,7 +54,6 @@ function App() {
               path="/login"
               element={<Login setUsuarioLogueado={setUsuarioLogueado}></Login>}
             ></Route>
-
             <Route
               path="/administrador"
               element={
@@ -64,14 +62,15 @@ function App() {
                 ></ProtectorAdmin>
               }
             >
-            <Route
-              path="crear"
-              element={<FormularioProducto></FormularioProducto>}
-            ></Route>
-            <Route
-              path="editar/:id"
-              element={<FormularioProducto></FormularioProducto>}
-            ></Route>  
+              <Route
+                path="/administrador/create"
+                element={<FormularioProductox></FormularioProductox>}
+              />
+              <Route path="crear" element={<FormularioProducto />}></Route>
+              <Route
+                path="editar/:id"
+                element={<FormularioProducto></FormularioProducto>}
+              ></Route>
               <Route
                 index
                 element={
@@ -81,12 +80,10 @@ function App() {
                   ></Administrador>
                 }
               ></Route>
-
-              
             </Route>
             <Route path="*" element={<Error404></Error404>}></Route>
           </Routes>
-         <Footer></Footer>
+          <Footer></Footer>
         </main>
       </BrowserRouter>
       <FooterBboyLinkinStyle></FooterBboyLinkinStyle>

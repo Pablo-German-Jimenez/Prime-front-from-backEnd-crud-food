@@ -14,15 +14,19 @@ obtenerProductos()
 
 const obtenerProductos = async() => {
   //solicitar datos a backend
-  const respuesta = await listaProductos()
+ try{ const respuesta = await listaProductos()
   //2-verificar que los datos llegaron correctamente
-  if(respuesta.status === 200){ 
-    const datos = await respuesta.json()
+  if(respuesta && respuesta.status === 200){ 
+    const datos = await respuesta.json();
   //3-cargo los productos en el state
   setProducts(datos)
+  }else{
+    console.warn("No se pudieron cargar los productos o la lista esta vacia")
   }
+}catch(error){
+  console.error("Error al obtener productos:",error);
 }
-
+}
   return (
     <>
       <section className="container w-75 h-50">
